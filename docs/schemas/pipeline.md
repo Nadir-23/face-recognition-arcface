@@ -15,9 +15,9 @@ flowchart LR
     D2 -->|Yes 5-point| E2[Similarity Align B<br/>align_face → 112×112]
     D2 -->|No| F2[Crop + Resize B<br/>crop_face → 112×112]
 
-    E1 --> G1[To Tensor A<br/>BGR→RGB, /255→[-1,1]<br/>(1,3,112,112)]
+    E1 --> G1["To Tensor A<br/>BGR→RGB, /255→[-1,1]<br/>(1,3,112,112)"]
     F1 --> G1
-    E2 --> G2[To Tensor B<br/>BGR→RGB, /255→[-1,1]<br/>(1,3,112,112)]
+    E2 --> G2["To Tensor B<br/>BGR→RGB, /255→[-1,1]<br/>(1,3,112,112)"]
     F2 --> G2
 
     G1 --> H[IResNet Backbone<br/>r18 / r34 / r50 / r100]
@@ -27,7 +27,7 @@ flowchart LR
     I --> J[emb_A]
     I --> K[emb_B]
 
-    J --> L[Cosine Similarity<br/>score ∈ [-1, 1]]
+    J --> L["Cosine Similarity<br/>score ∈ [-1, 1]"]
     K --> L
 
     L --> M{score ≥ threshold?}

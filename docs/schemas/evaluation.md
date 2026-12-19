@@ -13,10 +13,10 @@ flowchart TB
         DB --> COS
     end
 
-    LOOP -->|skip if no face| S[scores[]]
-    LOOP -->|skip if no face| L[labels[]]
+    LOOP -->|skip if no face| S["scores[]"]
+    LOOP -->|skip if no face| L["labels[]"]
 
-    S --> CAL["calibrate_threshold (optional)<br/>EER: |FNR − FPR| min<br/>skipped if --threshold given"]
+    S --> CAL["calibrate_threshold (optional)<br/>EER min of abs FNR−FPR<br/>skipped if --threshold given"]
     L --> CAL
     CAL --> T[threshold*]
 

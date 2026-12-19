@@ -8,18 +8,14 @@ flowchart LR
         P[POST /verify]
     end
 
-    P --> F1[FormData image_a: file]
-    P --> F2[FormData image_b: file]
+    P --> F1["FormData image_a: file"]
+    P --> F2["FormData image_b: file"]
 
     F1 --> DEC[decode → detect → align → embed]
     F2 --> DEC
 
     DEC --> COS[cosine_similarity]
-    COS --> JSON
-
-    subgraph JSON
-        R["{\"cosine_similarity\": float}"]
-    end
+    COS --> R[cosine_similarity: float]
 
     DEC --> ERR[HTTP 422<br/>No face detected]
 ```

@@ -5,21 +5,21 @@ High-level system architecture of the ArcFace face verification prototype.
 ```mermaid
 flowchart TB
     subgraph Clients
-        UI[Streamlit UI<br/>app/streamlit_app.py]
-        CLI[CLI Evaluation<br/>src/evaluation.py]
+        UI["Streamlit UI<br/>app/streamlit_app.py"]
+        CLI["CLI Evaluation<br/>src/evaluation.py"]
         EXT[External Client]
     end
 
     subgraph AppLayer["App Layer"]
-        API[FastAPI Service<br/>app/api.py]
+        API["FastAPI Service<br/>app/api.py"]
     end
 
     subgraph Core["Core Library — src/"]
-        DET[detection.py<br/>RetinaFace / OpenCV Haar]
-        PRE[preprocessing.py<br/>Align + Crop + ToTensor]
-        EMB[embedding.py<br/>IResNet + FaceEmbedder]
-        SIM[similarity.py<br/>Cosine + Threshold]
-        EVAL[evaluation.py<br/>Metrics + EER Calibration]
+        DET["detection.py<br/>RetinaFace / OpenCV Haar"]
+        PRE["preprocessing.py<br/>Align + Crop + ToTensor"]
+        EMB["embedding.py<br/>IResNet + FaceEmbedder"]
+        SIM["similarity.py<br/>Cosine + Threshold"]
+        EVAL["evaluation.py<br/>Metrics + EER Calibration"]
     end
 
     subgraph Assets
