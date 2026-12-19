@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+models/pretrained_model/*.pth
+data/sample_images/*
+data/processed/*
+!data/**/.gitkeep
+results/**/*.png
+results/**/*.csv

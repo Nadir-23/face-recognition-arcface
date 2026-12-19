@@ -1,0 +1,14 @@
+torch>=2.0
+numpy
+opencv-python<5          # OpenCV 5 removed cv2.CascadeClassifier (Haar fallback)
+opencv-contrib-python-headless<5  # pulled in by retina-face; keep cv2 binaries consistent
+pandas
+scikit-learn
+matplotlib
+streamlit
+retina-face
+tf-keras
+pytest
+fastapi
+uvicorn
+python-multipart

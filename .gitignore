@@ -1,0 +1,31 @@
+# Virtual environments
+venv/
+face-recognition-arcface/venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model weights (large binaries — download separately)
+*.pth
+*.onnx
+*.pt
+
+# Data (keep .gitkeep only)
+face-recognition-arcface/data/sample_images/*
+face-recognition-arcface/data/processed/*
+!face-recognition-arcface/data/**/.gitkeep
+
+# Results artifacts
+face-recognition-arcface/results/**/*.png
+face-recognition-arcface/results/**/*.csv
+!face-recognition-arcface/results/**/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
