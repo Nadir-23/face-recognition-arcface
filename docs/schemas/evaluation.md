@@ -16,7 +16,7 @@ flowchart TB
     LOOP -->|skip if no face| S[scores[]]
     LOOP -->|skip if no face| L[labels[]]
 
-    S --> CAL[calibrate_threshold<br/>EER: |FNR − FPR| min]
+    S --> CAL["calibrate_threshold (optional)<br/>EER: |FNR − FPR| min<br/>skipped if --threshold given"]
     L --> CAL
     CAL --> T[threshold*]
 

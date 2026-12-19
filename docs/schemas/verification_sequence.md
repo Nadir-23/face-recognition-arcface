@@ -29,12 +29,17 @@ sequenceDiagram
 
     A->>S: cosine_similarity(embedding_a, embedding_b)
     S-->>A: score
-    A->>S: is_match(score, threshold)
-    S-->>A: true / false
-    A-->>C: score + MATCH / NON-MATCH
+    alt UI only (Streamlit)
+        A->>S: is_match(score, threshold)
+        S-->>A: true / false
+        A-->>C: score + MATCH / NON-MATCH
+    else API only (FastAPI)
+        A-->>C: {"cosine_similarity": score}
+    end
 ```
 
 ## Notes
 
 - Face embedder is loaded once and cached (`st.cache_resource` in Streamlit; module-level in FastAPI).
-- If either face is missing → 422 / UI error; no score returned.
+- If either face is missing → `422` (API) / UI error; no score returned.
+- Threshold decision (`is_match`) runs only in the UI; the API returns the raw cosine score without a match verdict.

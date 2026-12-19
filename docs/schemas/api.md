@@ -21,7 +21,7 @@ flowchart LR
         R["{\"cosine_similarity\": float}"]
     end
 
-    ERR[HTTP 422<br/>No face detected] --> DEC
+    DEC --> ERR[HTTP 422<br/>No face detected]
 ```
 
 ## Endpoint

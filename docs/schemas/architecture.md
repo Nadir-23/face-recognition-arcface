@@ -30,11 +30,13 @@ flowchart TB
     end
 
     UI --> DET
+    UI --> PRE
     UI --> EMB
     UI --> SIM
     CLI --> EVAL
     EXT -->|POST /verify| API
     API --> DET
+    API --> PRE
     API --> EMB
     API --> SIM
 

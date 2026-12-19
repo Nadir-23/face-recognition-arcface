@@ -36,8 +36,10 @@ erDiagram
     Face ||--o| Embedding : "prepare_face → embed"
     PairRow ||--o{ Face : "two images"
     PairRow ||--o{ Embedding : "two embeddings"
-    Embedding ||--|| Metrics : "cosine scores"
+    PairRow }o--|| Metrics : "scores aggregated"
 ```
+
+Note: `Embedding` and `PairRow` are conceptual (no dedicated classes); `Metrics` is the dict returned by `compute_metrics`.
 
 ## Structures
 

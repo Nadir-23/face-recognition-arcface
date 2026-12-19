@@ -42,6 +42,6 @@ flowchart TB
 | `preprocessing.py` | `ARCFACE_TEMPLATE`, `align_face`, `crop_face`, `prepare_face`, `to_tensor` | — |
 | `embedding.py` | `IBasicBlock`, `IResNet`, `ARCHS`, `FaceEmbedder` | `preprocessing.to_tensor` |
 | `similarity.py` | `cosine_similarity`, `is_match` | — |
-| `evaluation.py` | `compute_scores`, `calibrate_threshold`, `compute_metrics`, `save_roc_plot` | `detection`, `preprocessing`, `similarity` |
+| `evaluation.py` | `compute_scores`, `calibrate_threshold`, `compute_metrics`, `save_roc_plot` | `detection`, `preprocessing`, `similarity`; `embedding` (CLI / `__main__` only) |
 
 `detection`, `preprocessing`, and `similarity` are leaf modules (no internal deps).
